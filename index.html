@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박정은 · Bahk Jeong-eun</title>
+  <meta name="description" content="박정은의 개인 홈페이지" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1b1f2a;
+      --muted: #5b6475;
+      --accent: #3b5bdb;
+      --accent-soft: #e7ecff;
+      --border: #e4e7ef;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1218;
+        --card: #171b24;
+        --text: #eef1f7;
+        --muted: #9aa4b5;
+        --accent: #8ea2ff;
+        --accent-soft: #1f2740;
+        --border: #262c3a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 36px 36px;
+      box-shadow: 0 10px 30px rgba(20, 30, 60, 0.06);
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .romanized {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+
+    p.intro {
+      margin: 22px 0 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    p.note {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      main { padding: 34px 24px 28px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="avatar" aria-hidden="true">정</div>
+    <h1>박정은</h1>
+    <p class="romanized">Bahk Jeong-eun</p>
+
+    <p class="intro">안녕하세요, 박정은의 개인 홈페이지입니다.</p>
+    <p class="note">이곳은 앞으로의 소식과 작업을 정리해 나갈 공간입니다.</p>
+
+    <nav aria-label="Links">
+      <a href="https://github.com/jeingwi19" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/jeingwi19?tab=repositories" rel="noopener">Repositories ↗</a>
+    </nav>
+
+    <footer>© 2026 Bahk Jeong-eun · Hosted on GitHub Pages</footer>
+  </main>
+</body>
+</html>
