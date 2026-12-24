@@ -1,159 +1,296 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>박정은 · Bahk Jeong-eun</title>
-  <meta name="description" content="박정은의 개인 홈페이지" />
-  <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #1b1f2a;
-      --muted: #5b6475;
-      --accent: #3b5bdb;
-      --accent-soft: #e7ecff;
-      --border: #e4e7ef;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박정은 · 포트폴리오 | 문제를 모아, 해결로 매듭짓는 디자이너</title>
+<meta name="description" content="2026 PORTFOLIO · UI/UX WEB DESIGN — 문제를 모아, 해결로 매듭짓는 디자이너 박정은의 포트폴리오.">
+<meta name="theme-color" content="#EDEDED">
+<meta property="og:title" content="박정은 · 포트폴리오">
+<meta property="og:description" content="문제를 모아, 해결로 매듭짓는 디자이너 박정은">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E83E9B'/%3E%3Cstop offset='1' stop-color='%238B52DE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23EDEDED'/%3E%3Cpath d='M12 45 C23 17 41 17 52 45' stroke='url(%23g)' stroke-width='11' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #EDEDED;
+    --ink: #0F0F12;
+    --ink-soft: #232326;
+    --pink: #E83E9B;
+    --purple: #8B52DE;
+    --mx: 0;
+    --my: 0;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Nanum Gothic", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+    overflow-x: hidden;
+  }
+  ::selection { background: #E83E9B; color: #fff; }
+
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 700px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 95% at 50% 42%, #F2F2F2 0%, #EDEDED 52%, #E9E9EA 100%);
+    isolation: isolate;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4vh 5vw;
+  }
+
+  .eyebrow {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3em 1.25em;
+    font-size: clamp(11px, 1.42vw, 25px);
+    font-weight: 620;
+    letter-spacing: 0.015em;
+    color: #141416;
+    line-height: 1.3;
+    opacity: 0;
+    animation: textIn 0.85s cubic-bezier(.2,.75,.24,1) 0.05s forwards;
+  }
+  .eyebrow span { white-space: nowrap; }
+
+  .headline {
+    margin: 0.32em 0 0;
+    font-size: clamp(25px, 3.08vw, 56px);
+    font-weight: 820;
+    letter-spacing: -0.035em;
+    line-height: 1.24;
+    color: var(--ink);
+    opacity: 0;
+    animation: textIn 0.95s cubic-bezier(.2,.75,.24,1) 0.18s forwards;
+  }
+  .knot {
+    font-style: normal;
+    font-weight: inherit;
+    background-image: linear-gradient(97deg, #F13E93 0%, #D846AC 26%, #A54BCE 62%, #7C56E4 100%);
+    background-size: 118% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: knotFlow 7.5s ease-in-out infinite alternate;
+  }
+
+  .braid-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .braid-stage svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .desc {
+    margin: 39.2vh 0 0;
+    max-width: 66em;
+    font-size: clamp(13px, 1.34vw, 25px);
+    font-weight: 500;
+    line-height: 1.52;
+    letter-spacing: -0.012em;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: textIn 1s cubic-bezier(.2,.75,.24,1) 1.05s forwards;
+  }
+  .desc .ln { display: block; }
+
+  /* ── SVG artwork states ─────────────────────────────────────────────── */
+  .reveal { opacity: 0; }
+  .fan.reveal { animation: fanIn 1.05s cubic-bezier(.16,.84,.28,1) forwards;
+    animation-delay: var(--d, calc(0.08s + var(--i, 1) * 0.12s)); }
+  .band.reveal { animation: bandIn 1s cubic-bezier(.16,.84,.28,1) forwards;
+    animation-delay: calc(0.42s + var(--i, 0) * 0.085s); }
+
+  .filament {
+    transform: translate3d(calc(var(--mx) * -20px), calc(var(--my) * -11px), 0);
+    transition: transform 0.9s cubic-bezier(.2,.6,.3,1);
+    will-change: transform;
+  }
+  .parallax {
+    transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 14px), 0);
+    transition: transform 0.55s cubic-bezier(.2,.6,.3,1);
+    will-change: transform;
+  }
+  .sway {
+    transform-box: fill-box;
+    transform-origin: 78% 60%;
+    animation: sway 8.5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--s, 0) * -1.7s);
+  }
+  .breathe {
+    transform-box: fill-box;
+    transform-origin: 50% 55%;
+    animation: breathe 9s ease-in-out infinite;
+  }
+  .shimmer {
+    transform: translateX(-560px);
+    animation: shimmer 6.6s cubic-bezier(.45,.05,.4,1) 2.15s infinite;
+    will-change: transform;
+  }
+
+  @keyframes textIn {
+    from { opacity: 0; transform: translate3d(0, 16px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes knotFlow {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+  }
+  @keyframes fanIn {
+    from { opacity: 0; transform: translate3d(-90px, 12px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes bandIn {
+    from { opacity: 0; transform: translate3d(-130px, 30px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes sway {
+    from { transform: rotate(-1.15deg); }
+    to   { transform: rotate(1.15deg); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    32%      { transform: translateY(-5px) rotate(0.32deg); }
+    66%      { transform: translateY(4px) rotate(-0.32deg); }
+  }
+  @keyframes shimmer {
+    0%   { transform: translateX(-560px) skewX(-12deg); }
+    58%, 100% { transform: translateX(2080px) skewX(-12deg); }
+  }
+
+  /* ── mobile / narrow: ribbon strip sits in the flow between title & copy ── */
+  @media (max-width: 779px) {
+    .hero { height: auto; min-height: 100svh; }
+    .content { height: auto; min-height: 100svh; padding: 11vh 6vw 10vh; }
+    .eyebrow { font-size: 11px; gap: 0.3em 1em; letter-spacing: 0.03em; font-weight: 640; }
+    .headline { font-size: clamp(25px, 7.4vw, 34px); margin-top: 0.6em; line-height: 1.32; }
+    .braid-stage {
+      position: relative;
+      inset: auto;
+      width: calc(100% + 12vw);
+      margin: 6.2vw -6vw 5.6vw;
+      aspect-ratio: 940 / 390;
+      overflow: hidden;
     }
+    .braid-stage svg { width: 100%; height: 100%; }
+    .desc { margin: 0; font-size: 13.5px; line-height: 1.64; max-width: 36em; }
+    .desc .ln { display: inline; }
+    .parallax { transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 8px), 0); }
+    .filament { transform: none; }
+  }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1218;
-        --card: #171b24;
-        --text: #eef1f7;
-        --muted: #9aa4b5;
-        --accent: #8ea2ff;
-        --accent-soft: #1f2740;
-        --border: #262c3a;
-      }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
     }
-
-    * { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      margin: 0;
-      min-height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 20px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-        "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    main {
-      width: 100%;
-      max-width: 560px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 44px 36px 36px;
-      box-shadow: 0 10px 30px rgba(20, 30, 60, 0.06);
-    }
-
-    .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 30px;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-    }
-
-    .romanized {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 15px;
-      letter-spacing: 0.01em;
-    }
-
-    p.intro {
-      margin: 22px 0 0;
-      font-size: 16px;
-      color: var(--text);
-    }
-
-    p.note {
-      margin: 10px 0 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    nav {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid transparent;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    nav a:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    footer {
-      margin-top: 34px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 480px) {
-      main { padding: 34px 24px 28px; }
-      h1 { font-size: 26px; }
-    }
-  </style>
+    .reveal, .eyebrow, .headline, .desc { opacity: 1 !important; transform: none !important; }
+    .filament, .parallax, .sway, .breathe { transform: none !important; }
+    .shimmer { display: none; }
+    .knot { background-position: 50% 50%; }
+  }
+</style>
+<noscript><style>
+  .reveal, .eyebrow, .headline, .desc { opacity: 1 !important; transform: none !important; }
+  .shimmer { display: none; }
+</style></noscript>
 </head>
 <body>
-  <main>
-    <div class="avatar" aria-hidden="true">정</div>
-    <h1>박정은</h1>
-    <p class="romanized">Bahk Jeong-eun</p>
+<main class="hero" id="hero">
+  <div class="braid-stage" aria-hidden="true">
+    <svg id="art" class="art" viewBox="0 0 1780 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="grad-coral" gradientUnits="userSpaceOnUse" x1="-20" y1="-20" x2="480" y2="480"><stop offset="0.00" stop-color="#EE625C"/><stop offset="0.20" stop-color="#EF7D79"/><stop offset="0.40" stop-color="#F19996"/><stop offset="0.60" stop-color="#F3B5B3"/><stop offset="0.80" stop-color="#F7D3D4"/><stop offset="1.00" stop-color="#FBE6E7"/><animateTransform attributeName="gradientTransform" type="translate" values="19.8 19.8;-19.8 -19.8;19.8 19.8" dur="6.5s" repeatCount="indefinite"/></linearGradient><linearGradient id="grad-purple" gradientUnits="userSpaceOnUse" x1="-100" y1="250" x2="180" y2="420"><stop offset="0.00" stop-color="#4E2596"/><stop offset="0.50" stop-color="#6436B4"/><stop offset="1.00" stop-color="#7E4BCB"/><animateTransform attributeName="gradientTransform" type="translate" values="23.9 14.5;-23.9 -14.5;23.9 14.5" dur="7.8s" repeatCount="indefinite"/></linearGradient><linearGradient id="grad-orange" gradientUnits="userSpaceOnUse" x1="0" y1="470" x2="390" y2="380"><stop offset="0.00" stop-color="#EE9458"/><stop offset="0.33" stop-color="#F2A94F"/><stop offset="0.67" stop-color="#F5BA45"/><stop offset="1.00" stop-color="#F7C63C"/><animateTransform attributeName="gradientTransform" type="translate" values="27.3 -6.3;-27.3 6.3;27.3 -6.3" dur="9.1s" repeatCount="indefinite"/></linearGradient><linearGradient id="grad-rose" gradientUnits="userSpaceOnUse" x1="-40" y1="985" x2="100" y2="690"><stop offset="0.00" stop-color="#BB3E5B"/><stop offset="0.33" stop-color="#CA4A6C"/><stop offset="0.67" stop-color="#D45E84"/><stop offset="1.00" stop-color="#DA6E9C"/><animateTransform attributeName="gradientTransform" type="translate" values="12 -25.3;-12 25.3;12 -25.3" dur="4s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-0" gradientUnits="userSpaceOnUse" x1="450" y1="332" x2="92.3" y2="657"><stop offset="0.00" stop-color="#386CF0"/><stop offset="0.18" stop-color="#3C7ADF"/><stop offset="0.37" stop-color="#4489CA"/><stop offset="0.55" stop-color="#4B9AB8"/><stop offset="0.74" stop-color="#53AAA4"/><stop offset="0.88" stop-color="#59B598"/><stop offset="1.00" stop-color="#60C880"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="5.6s" begin="-0.0s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-1" gradientUnits="userSpaceOnUse" x1="623.3" y1="332" x2="265.6" y2="657"><stop offset="0.00" stop-color="#F5BA46"/><stop offset="0.18" stop-color="#F2A358"/><stop offset="0.37" stop-color="#EF8E6E"/><stop offset="0.55" stop-color="#EF7A8C"/><stop offset="0.74" stop-color="#EC67A9"/><stop offset="0.90" stop-color="#EC5EB4"/><stop offset="1.00" stop-color="#EC56BE"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="6.3s" begin="-0.9s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-2" gradientUnits="userSpaceOnUse" x1="796.6" y1="332" x2="438.9" y2="657"><stop offset="0.00" stop-color="#DD96EE"/><stop offset="0.18" stop-color="#D87DCA"/><stop offset="0.37" stop-color="#D6669E"/><stop offset="0.55" stop-color="#D45274"/><stop offset="0.74" stop-color="#D3414E"/><stop offset="0.90" stop-color="#D23A42"/><stop offset="1.00" stop-color="#D03236"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="7.0s" begin="-1.8s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-3" gradientUnits="userSpaceOnUse" x1="969.9" y1="332" x2="612.2" y2="657"><stop offset="0.00" stop-color="#EB3628"/><stop offset="0.18" stop-color="#EA4D3A"/><stop offset="0.37" stop-color="#ED6D50"/><stop offset="0.55" stop-color="#EF9269"/><stop offset="0.74" stop-color="#F5B784"/><stop offset="0.90" stop-color="#F9CC98"/><stop offset="1.00" stop-color="#FCE0AE"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="7.699999999999999s" begin="-2.7s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-4" gradientUnits="userSpaceOnUse" x1="1143.3" y1="332" x2="785.6" y2="657"><stop offset="0.00" stop-color="#386CF0"/><stop offset="0.18" stop-color="#3C7ADF"/><stop offset="0.37" stop-color="#4489CA"/><stop offset="0.55" stop-color="#4B9AB8"/><stop offset="0.74" stop-color="#53AAA4"/><stop offset="0.88" stop-color="#5FC488"/><stop offset="1.00" stop-color="#6EE06E"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="5.6s" begin="-3.6s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-5" gradientUnits="userSpaceOnUse" x1="1316.6" y1="332" x2="958.9" y2="657"><stop offset="0.00" stop-color="#DD96EE"/><stop offset="0.18" stop-color="#D87DCA"/><stop offset="0.37" stop-color="#D6669E"/><stop offset="0.55" stop-color="#D45274"/><stop offset="0.74" stop-color="#D3414E"/><stop offset="0.90" stop-color="#D23A42"/><stop offset="1.00" stop-color="#D03236"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="6.3s" begin="-4.5s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-6" gradientUnits="userSpaceOnUse" x1="1489.9" y1="332" x2="1132.2" y2="657"><stop offset="0.00" stop-color="#F5BA46"/><stop offset="0.18" stop-color="#F2A358"/><stop offset="0.37" stop-color="#EF8E6E"/><stop offset="0.55" stop-color="#EF7A8C"/><stop offset="0.74" stop-color="#EC67A9"/><stop offset="0.90" stop-color="#EC5EB4"/><stop offset="1.00" stop-color="#EC56BE"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="7.0s" begin="-5.4s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-7" gradientUnits="userSpaceOnUse" x1="1663.3" y1="332" x2="1305.6" y2="657"><stop offset="0.00" stop-color="#386CF0"/><stop offset="0.18" stop-color="#3C7ADF"/><stop offset="0.37" stop-color="#4489CA"/><stop offset="0.55" stop-color="#4B9AB8"/><stop offset="0.74" stop-color="#53AAA4"/><stop offset="0.88" stop-color="#5FC488"/><stop offset="1.00" stop-color="#6EE06E"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="7.699999999999999s" begin="-6.3s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-8" gradientUnits="userSpaceOnUse" x1="1836.6" y1="332" x2="1478.9" y2="657"><stop offset="0.00" stop-color="#EB3628"/><stop offset="0.18" stop-color="#EA4D3A"/><stop offset="0.37" stop-color="#ED6D50"/><stop offset="0.55" stop-color="#EF9269"/><stop offset="0.74" stop-color="#F5B784"/><stop offset="0.90" stop-color="#F9CC98"/><stop offset="1.00" stop-color="#FCE0AE"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="5.6s" begin="-7.2s" repeatCount="indefinite"/></linearGradient><linearGradient id="band-9" gradientUnits="userSpaceOnUse" x1="2010" y1="332" x2="1652.3" y2="657"><stop offset="0.00" stop-color="#4696E1"/><stop offset="0.35" stop-color="#58AFE6"/><stop offset="0.65" stop-color="#69C8EB"/><stop offset="1.00" stop-color="#7AEEF8"/><animateTransform attributeName="gradientTransform" type="translate" values="-24.8 16.9;24.8 -16.9;-24.8 16.9" dur="6.3s" begin="-8.1s" repeatCount="indefinite"/></linearGradient><linearGradient id="shimmer" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="460" y2="300"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.42" stop-color="#fff" stop-opacity="0.42"/><stop offset="0.58" stop-color="#fff" stop-opacity="0.42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="bandShadow" x="-20%" y="-25%" width="140%" height="150%" color-interpolation-filters="sRGB"><feDropShadow dx="-3" dy="3.5" stdDeviation="4" flood-color="#241040" flood-opacity="0.17"/></filter><clipPath id="braidClip"><path d="M365,372A85,40 0 0 1 535,372L260.5,560C250.8,566.7 215.4,590 202.1,600C188.9,610 189.4,613.3 181,620C172.6,626.7 159.3,633.3 152,640C144.7,646.7 140.7,653.3 137,660C133.3,666.7 131.8,673.7 130,680C128.2,686.3 127.2,694 126,698C124.8,702 123.5,703 123,704L-250,704L-119.7,704Z"/><path d="M538.3,372A85,40 0 0 1 708.3,372L350.6,617A85,40 0 0 1 180.6,617Z"/><path d="M711.6,372A85,40 0 0 1 881.6,372L523.9,617A85,40 0 0 1 353.9,617Z"/><path d="M884.9,372A85,40 0 0 1 1054.9,372L697.2,617A85,40 0 0 1 527.2,617Z"/><path d="M1058.3,372A85,40 0 0 1 1228.3,372L870.6,617A85,40 0 0 1 700.6,617Z"/><path d="M1231.6,372A85,40 0 0 1 1401.6,372L1043.9,617A85,40 0 0 1 873.9,617Z"/><path d="M1404.9,372A85,40 0 0 1 1574.9,372L1217.2,617A85,40 0 0 1 1047.2,617Z"/><path d="M1578.3,372A85,40 0 0 1 1748.3,372L1390.6,617A85,40 0 0 1 1220.6,617Z"/><path d="M1751.6,372A85,40 0 0 1 1921.6,372L1563.9,617A85,40 0 0 1 1393.9,617Z"/><path d="M1925,372A85,40 0 0 1 2095,372L1737.3,617A85,40 0 0 1 1567.3,617Z"/></clipPath></defs><g class="layer filament" id="fanLayer"><g class="fan reveal" style="--i:0"><g class="sway" style="--s:0"><path d="M-76.8,-55.7C-64,-43.5 -13.3,-9 0.1,17.6C13.5,44.1 0.4,74.7 3.6,103.4C6.8,132.1 11,160.4 19.3,189.8C27.5,219.3 40.3,251.4 53.2,280C66.2,308.6 78.2,335.1 97,361.4C115.8,387.7 138.6,414 166.1,437.8C193.6,461.6 226,485.6 262.1,504.4C298.2,523.3 343.5,538.5 382.7,550.8C421.9,563 478.3,573.4 497.4,578L542.6,412C525.1,406.6 471.4,390.3 437.3,379.2C403.2,368.2 366.8,357.7 337.9,345.6C309,333.4 285.7,319 263.9,306.2C242.1,293.4 222.5,282.9 207,268.6C191.5,254.2 182.5,239.7 170.8,220C159.1,200.3 146.5,174.1 136.7,150.2C127,126.3 123.2,104.5 112.4,76.6C101.6,48.6 87.9,15.9 71.9,-17.6C56,-51 26,-106.5 16.8,-124.3Z" fill="url(#grad-coral)"/></g></g><g class="fan reveal" style="--i:1"><g class="sway" style="--s:1"><path d="M-177.2,269.9C-163.5,278.1 -120.7,303.4 -94.8,318.7C-68.9,334.1 -46.4,349.3 -21.8,362.2C2.7,375.1 27.8,385.8 52.5,396C77.3,406.2 101.8,415.5 126.6,423.3C151.4,431 188.7,439.1 201.1,442.3L218.9,397.7C208,391.6 175.3,373 153.4,360.7C131.5,348.5 109.4,336.5 87.5,324C65.5,311.5 43.9,299.6 21.8,285.8C-0.3,272 -21.1,257.9 -45.2,241.3C-69.3,224.6 -109.8,195.3 -122.8,186.1Z" fill="url(#grad-purple)"/></g></g><g class="fan reveal" style="--i:2"><g class="sway" style="--s:2"><path d="M-57,491.9C-41.8,491.3 3.6,490.4 34.1,487.9C64.7,485.3 96,481.6 126.4,476.7C156.8,471.8 187.9,464.6 216.5,458.6C245.1,452.7 272.8,445.4 298,440.9C323.2,436.5 346.7,432.8 367.9,431.9C389.1,431.1 415.7,435.1 425.2,435.7L434.8,364.3C424.3,362.3 395.9,355.3 372.1,352.1C348.3,348.8 320.1,346.2 292,345.1C263.9,344 233.3,344.7 203.5,345.4C173.8,346.1 143.2,348.2 113.6,349.3C84,350.4 55.3,351 25.9,352.1C-3.6,353.3 -48.2,355.4 -63,356.1Z" fill="url(#grad-orange)"/></g></g></g><g class="layer parallax" id="braidParallax"><g class="breathe" id="braidLayer"><g class="fan reveal" style="--i:4"><g class="sway" style="--s:4"><path d="M-40,700L0,698C6.7,698 25.8,697.7 40,698C54.2,698.3 70.3,699.8 85,700C99.7,700.2 121.5,695.7 128,699C134.5,702.3 125.5,713.2 124,720C122.5,726.8 120.7,733.3 119,740C117.3,746.7 116.8,750 114,760C111.2,770 106.5,786.7 102,800C97.5,813.3 92.7,826.7 87,840C81.3,853.3 75.5,866.7 68,880C60.5,893.3 52.5,906.7 42,920C31.5,933.3 16.7,947.3 5,960C-6.7,972.7 -22.5,990 -28,996L-40,996Z" fill="url(#grad-rose)"/></g></g><g class="band reveal" style="--i:0"><path d="M365,372A85,40 0 0 1 535,372L260.5,560C250.8,566.7 215.4,590 202.1,600C188.9,610 189.4,613.3 181,620C172.6,626.7 159.3,633.3 152,640C144.7,646.7 140.7,653.3 137,660C133.3,666.7 131.8,673.7 130,680C128.2,686.3 127.2,694 126,698C124.8,702 123.5,703 123,704L-250,704L-119.7,704Z" fill="url(#band-0)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:1"><path d="M538.3,372A85,40 0 0 1 708.3,372L350.6,617A85,40 0 0 1 180.6,617Z" fill="url(#band-1)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:2"><path d="M711.6,372A85,40 0 0 1 881.6,372L523.9,617A85,40 0 0 1 353.9,617Z" fill="url(#band-2)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:3"><path d="M884.9,372A85,40 0 0 1 1054.9,372L697.2,617A85,40 0 0 1 527.2,617Z" fill="url(#band-3)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:4"><path d="M1058.3,372A85,40 0 0 1 1228.3,372L870.6,617A85,40 0 0 1 700.6,617Z" fill="url(#band-4)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:5"><path d="M1231.6,372A85,40 0 0 1 1401.6,372L1043.9,617A85,40 0 0 1 873.9,617Z" fill="url(#band-5)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:6"><path d="M1404.9,372A85,40 0 0 1 1574.9,372L1217.2,617A85,40 0 0 1 1047.2,617Z" fill="url(#band-6)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:7"><path d="M1578.3,372A85,40 0 0 1 1748.3,372L1390.6,617A85,40 0 0 1 1220.6,617Z" fill="url(#band-7)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:8"><path d="M1751.6,372A85,40 0 0 1 1921.6,372L1563.9,617A85,40 0 0 1 1393.9,617Z" fill="url(#band-8)" filter="url(#bandShadow)"/></g><g class="band reveal" style="--i:9"><path d="M1925,372A85,40 0 0 1 2095,372L1737.3,617A85,40 0 0 1 1567.3,617Z" fill="url(#band-9)" filter="url(#bandShadow)"/></g></g></g><g class="layer parallax shimmer-layer" aria-hidden="true"><g clip-path="url(#braidClip)"><rect class="shimmer" x="0" y="300" width="470" height="400" fill="url(#shimmer)"/></g></g></svg>
+  </div>
 
-    <p class="intro">안녕하세요, 박정은의 개인 홈페이지입니다.</p>
-    <p class="note">이곳은 앞으로의 소식과 작업을 정리해 나갈 공간입니다.</p>
+  <div class="content">
+    <p class="eyebrow"><span>2026</span><span>PORTFOLIO</span><span>UI/UX WEB DESIGN</span></p>
+    <h1 class="headline">문제를 모아, 해결로 <em class="knot">매듭</em>짓는 디자이너 박정은</h1>
+    <p class="desc">
+      <span class="ln">흩어진 요구사항 속에서 사용자의 니즈가 담긴 문제를 발견해 꼼꼼한 분석으로 정보와 흐름을 정리하고,</span>
+      <span class="ln">실현 가능한 해결책을 설계하여 디테일까지 놓치지 않고 더 나은 사용자 경험으로 매듭짓는 디자이너가 되겠습니다.</span>
+    </p>
+  </div>
+</main>
 
-    <nav aria-label="Links">
-      <a href="https://github.com/jeingwi19" rel="noopener">GitHub ↗</a>
-      <a href="https://github.com/jeingwi19?tab=repositories" rel="noopener">Repositories ↗</a>
-    </nav>
+<script>
+(function () {
+  var hero = document.getElementById('hero');
+  var svg = document.getElementById('art');
+  if (!hero || !svg) return;
+  var mqMobile = window.matchMedia('(max-width: 779px)');
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var VB_DESKTOP = '0 0 1780 1000';
+  var VB_MOBILE = '500 300 940 390';
 
-    <footer>© 2026 Bahk Jeong-eun · Hosted on GitHub Pages</footer>
-  </main>
+  function syncViewBox() {
+    svg.setAttribute('viewBox', mqMobile.matches ? VB_MOBILE : VB_DESKTOP);
+  }
+  syncViewBox();
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', syncViewBox);
+
+  var raf = 0;
+  function setVar(x, y) {
+    hero.style.setProperty('--mx', x.toFixed(3));
+    hero.style.setProperty('--my', y.toFixed(3));
+  }
+  function onMove(e) {
+    if (mqReduce.matches) return;
+    if (raf) return;
+    var cx = e.clientX, cy = e.clientY;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      var r = hero.getBoundingClientRect();
+      var x = Math.max(-1, Math.min(1, ((cx - r.left) / r.width - 0.5) * 2));
+      var y = Math.max(-1, Math.min(1, ((cy - r.top) / r.height - 0.5) * 2));
+      setVar(x, y);
+    });
+  }
+  function onLeave() { setVar(0, 0); }
+  window.addEventListener('pointermove', onMove, { passive: true });
+  document.documentElement.addEventListener('pointerleave', onLeave);
+  window.addEventListener('blur', onLeave);
+
+  function syncMotion() {
+    if (mqReduce.matches) {
+      if (svg.pauseAnimations) svg.pauseAnimations();
+      onLeave();
+    } else if (svg.unpauseAnimations) {
+      svg.unpauseAnimations();
+    }
+  }
+  syncMotion();
+  if (mqReduce.addEventListener) mqReduce.addEventListener('change', syncMotion);
+})();
+</script>
 </body>
 </html>
