@@ -522,10 +522,10 @@
   var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var view = { a: 1, d: 1, e: 0, f: 0, w: 1, h: 1 };
   var done = false, rafId = 0, t0 = 0, frames = 0;
-  var dbg = { frames: 0, done: false, duration: T_END, raf: 0 };
+  var dbg = { frames: 0, done: false, duration: T_END, raf: 0, replay: function () { start(); } };
   window.__braid3d = dbg;
 
-  function drawCard(card, st) {
+  function drawCard(card, st, softShadow) {
     var poly = card.poly, n = poly.length, i;
     var pp = new Array(n), scSum = 0;
     for (i = 0; i < n; i++) {
@@ -551,18 +551,27 @@
     var B_w = st ? rotFast(st, 0, 0, 1) : [0, 0, 1];
 
     // base fill + drop shadow
-    ctx.save();
-    ctx.shadowColor = 'rgba(36,16,64,0.17)';
-    ctx.shadowOffsetX = -3.2 * sc * view.a;
-    ctx.shadowOffsetY = 3.8 * sc * view.d;
-    ctx.shadowBlur = 8 * sc * Math.sqrt(view.a * view.d);
-    ctx.fillStyle = grad;
-    ctx.fill(path);
-    ctx.restore();
+    if (softShadow) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(36,16,64,0.17)';
+      ctx.shadowOffsetX = -3.2 * sc * view.a;
+      ctx.shadowOffsetY = 3.8 * sc * view.d;
+      ctx.shadowBlur = 8 * sc * Math.sqrt(view.a * view.d);
+      ctx.fillStyle = grad;
+      ctx.fill(path);
+      ctx.restore();
+    } else {
+      // cheap offset shadow for animation frames (blur is too slow mid-flight)
+      ctx.save();
+      ctx.translate(-3.2 * sc, 3.8 * sc);
+      ctx.fillStyle = 'rgba(36,16,64,0.16)';
+      ctx.fill(path);
+      ctx.restore();
+      ctx.fillStyle = grad;
+      ctx.fill(path);
+    }
 
-    // 3D surface lighting
-    ctx.save();
-    ctx.clip(path);
+    // 3D surface lighting (all lighting shapes stay inside the ribbon silhouette)
     var ac = card.across;
     if (card.lit === 'gradient') {
       var hw = card.shade_hw, scx = card.shade_c[0], scy = card.shade_c[1];
@@ -588,11 +597,11 @@
       ctx.fillStyle = sg;
       ctx.fill(path);
     } else {
-      var NB = 16, stations = card.stations, ns = stations.length;
+      var NB = 12, stations = card.stations, ns = stations.length;
       for (var b = 0; b < NB; b++) {
         var u0 = -1 + 2 * b / NB;
-        var u1 = -1 + 2 * (b + 1) / NB + 0.012;
-        var uc = (u0 + u1 - 0.012) / 2;
+        var u1 = b === NB - 1 ? 1 : -1 + 2 * (b + 1) / NB + 0.012;
+        var uc = (u0 + u1 - (b === NB - 1 ? 0 : 0.012)) / 2;
         var c2 = shadeColor(uc, A_w, B_w);
         if (c2[3] < 0.004) continue;
         var bp = new Path2D();
@@ -613,7 +622,6 @@
         ctx.fill(bp);
       }
     }
-    ctx.restore();
   }
 
   function render(t, staticMode) {
@@ -641,7 +649,7 @@
       items.push({ c: card, st: st, z: zkey });
     }
     items.sort(function (a, b) { return a.z - b.z; });
-    for (i = 0; i < items.length; i++) drawCard(items[i].c, items[i].st);
+    for (i = 0; i < items.length; i++) drawCard(items[i].c, items[i].st, staticMode);
   }
 
   function layout() {
